@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: credit-risk-demo
+    folder: Credit Risk
+    type: file
+    options:
+      path: /etc/grafana/demo-dashboards

@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: demo-spring-app
+  profiles:
+    default: demo
+  http:
+    clients:
+      connect-timeout: 3s
+      read-timeout: 5s
+  mvc:
+    problemdetails:
+      enabled: true
+
+  datasource:
+    url: "${JDBC_URL:jdbc:postgresql://127.0.0.1:15432/credit_risk}"
+    username: "${POSTGRES_USER:risk_demo}"
+    password: "${POSTGRES_PASSWORD:risk_demo}"
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  kafka:
+    bootstrap-servers: "${KAFKA_BOOTSTRAP_SERVERS:127.0.0.1:19092}"
+    admin:
+      fail-fast: true
+    consumer:
+      group-id: credit-risk-scorer-v1
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.ByteArrayDeserializer
+    listener:
+      ack-mode: MANUAL_IMMEDIATE
+      concurrency: 3
+    producer:
+      acks: all
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.ByteArraySerializer
+
+server:
+  port: 18080
+
+logging:
+  pattern:
+    level: "%5p%replace(%X{requestId}){'(.+)',' requestId=$1'}"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include:
+          - health
+          - prometheus
+
+credit-history:
+  base-url: "${BCRA_BASE_URL:https://api.bcra.gob.ar}"

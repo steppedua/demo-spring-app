@@ -1,0 +1,45 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/centraldedeudores/v1.0/Deudas/Historicas/12345678913"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "status": 200,
+      "results": {
+        "identificacion": 12345678913,
+        "periodos": [
+          {
+            "periodo": "{{now offset='-1 months' format='yyyyMM' timezone='UTC'}}",
+            "entidades": [
+              {
+                "entidad": "Banco Demo A",
+                "situacion": 1,
+                "enRevision": false,
+                "procesoJud": false
+              }
+            ]
+          },
+          {
+            "periodo": "{{now offset='-3 months' format='yyyyMM' timezone='UTC'}}",
+            "entidades": [
+              {
+                "entidad": "Banco Demo C",
+                "situacion": 4,
+                "enRevision": false,
+                "procesoJud": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

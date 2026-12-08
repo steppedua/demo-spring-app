@@ -1,0 +1,34 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/centraldedeudores/v1.0/Deudas/Historicas/12345678911"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "status": 200,
+      "results": {
+        "identificacion": 12345678911,
+        "periodos": [
+          {
+            "periodo": "{{now offset='-1 months' format='yyyyMM' timezone='UTC'}}",
+            "entidades": [
+              {
+                "entidad": "Banco Demo B",
+                "situacion": 2,
+                "enRevision": false,
+                "procesoJud": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

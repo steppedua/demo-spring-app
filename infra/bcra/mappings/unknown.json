@@ -1,0 +1,19 @@
+{
+  "priority": 10,
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/centraldedeudores/v1.0/Deudas/Historicas/[0-9]{11}"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "status": 404,
+      "errorMessages": [
+        "No se encontró datos para la identificación ingresada."
+      ]
+    }
+  }
+}

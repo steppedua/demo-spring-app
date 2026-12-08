@@ -1,0 +1,8 @@
+spring:
+  flyway:
+    locations:
+      - classpath:db/migration
+      - classpath:db/demo
+
+credit-history:
+  base-url: "${BCRA_BASE_URL:http://127.0.0.1:18082}"

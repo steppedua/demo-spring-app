@@ -1,0 +1,11 @@
+@baseUrl = http://localhost:18080/api/v1
+@customerId = c51ec9a6-7055-4e8d-90f3-bec3557b80e2
+@requestId = 4f8ac850-abc2-4c7f-8d4a-707e7932c471
+
+### Финансовый профиль клиента А
+GET {{baseUrl}}/customers/{{customerId}}
+Accept: application/json
+
+### После отправки scoring-request.json в Kafka и коммита оценки — MEDIUM, нагрузка 35 %
+GET {{baseUrl}}/assessments/{{requestId}}
+Accept: application/json
